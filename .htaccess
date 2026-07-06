@@ -1,0 +1,18 @@
+# 1. セキュリティ設定：設定ファイルの保護とフォルダ一覧の非表示
+<Files ~ "^\.(htaccess|htpasswd)$">
+deny from all
+</Files>
+Options -Indexes
+
+# 2. 常時SSL化：httpからhttpsへ自動転送
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !on
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# 3. トップページへのアクセスをツールページへ301リダイレクト
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^$ /1px-image-download/ [R=301,L]
+</IfModule>

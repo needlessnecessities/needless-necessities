@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>WebP Converter | WebPをJPG/PNGに変換・一瞬で逆変換 | Needles Necessities</title>
+    
+    <meta name="description" content="ブラウザ上で安全＆爆速ローカル変換！面倒なWebP（ウェッピー）形式の画像ファイルを、汎用性の高いJPGやPNGに一瞬で逆変換します。画像データはサーバーに送信されないためセキュリティも万全です。">
+    
+    <link rel="alternate" hreflang="ja" href="https://needlessnecessities.com/webp-converter/">
+    <link rel="alternate" hreflang="en" href="https://needlessnecessities.com/webp-converter/?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://needlessnecessities.com/webp-converter/">
+    
+    <meta property="og:title" content="WebP Converter | WebPをJPG/PNGに一瞬で逆変換 | Needles Necessities">
+    <meta property="og:description" content="画像を選んで1秒で変換。サーバー通信なしの完全ローカル処理だから安全・爆速なWebPコンバーターです。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://needlessnecessities.com/webp-converter/">
+    <meta property="og:image" content="https://needlessnecessities.com/og-image.png"> <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="lang-switcher">
+        <button id="lang-ja" class="lang-btn active" onclick="switchLanguage('ja')">JP</button>
+        <span class="lang-divider">|</span>
+        <button id="lang-en" class="lang-btn" onclick="switchLanguage('en')">EN</button>
+    </div>
+
+    <main class="container">
+        <h1>
+            WebP Converter
+            <span class="h1-ja" data-ja="WebPをJPG/PNGに変換" data-en="Convert WebP to JPG/PNG">WebPをJPG/PNGに変換</span>
+        </h1>
+        <div class="subtitle" data-ja="ブラウザ上で素早くローカル変換します" data-en="Fast local conversion right in your browser">ブラウザ上で素早くローカル変換します</div>
+
+        <div id="drop-zone" class="drop-zone">
+            <div class="drop-zone-content">
+                <svg class="upload-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+                <p class="drop-text-en" id="drop-text-main" data-ja=".webpファイルをここに入れてね" data-en="Drag & drop .webp file here">.webpファイルをここに入れてね</p>
+                <p class="drop-text-ja" id="drop-text-sub" data-ja="または、ここをクリックしてファイルを選択" data-en="or click to browse files">または、ここをクリックしてファイルを選択</p>
+            </div>
+            <input type="file" id="file-input" accept="image/webp" style="display: none;">
+        </div>
+
+        <div class="security-note">
+            <svg class="shield-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            <span id="security-text" data-ja="画像ファイルはサーバーに送信されず、あなたのパソコン内だけで安全に処理されます。" data-en="Your images are never uploaded to a server. They are processed securely right on your device.">画像ファイルはサーバーに送信されず、あなたのパソコン内だけで安全に処理されます。</span>
+        </div>
+
+        <div id="result-zone" class="result-zone" style="display: none;">
+            <div class="preview-box">
+                <p class="preview-title" data-ja="プレビュー" data-en="Preview">プレビュー</p>
+                <div id="preview-container"></div>
+            </div>
+
+            <div class="format-selector">
+                <button class="format-btn active" id="btn-jpg" onclick="setFormat('jpeg')">JPG</button>
+                <button class="format-btn" id="btn-png" onclick="setFormat('png')">PNG</button>
+            </div>
+
+            <button id="dl-btn" class="dl-main-btn">
+                <span class="btn-text-left">
+                    <span class="btn-en">Download Image</span>
+                    <span class="btn-ja" id="dl-btn-ja">JPGをダウンロード</span>
+                </span>
+                
+                <span class="btn-text-right-container">
+                    <span class="btn-text-right-meta">
+                        <span id="dl-file-name"></span>
+                        <span id="dl-file-size">0 KB</span> </span>
+                    <svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+                </span>
+            </button>
+        </div>
+
+    </main>
+
+    <footer>
+        &copy; 2026 <a href="/">Needless Necessities</a>. All rights reserved.
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

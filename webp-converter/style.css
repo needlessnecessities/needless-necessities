@@ -1,0 +1,342 @@
+:root {
+    --bg-color: #0d0d0d;
+    --text-color: #f5f5f7;
+    --card-bg: #1a1a1a;
+    --accent: #00adb5;
+    --text-muted: #a1a1a6;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    max-width: 440px;
+    width: 90%;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    border: 1px solid #2c2c2e;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-size: 1.5rem;
+    margin: 0 0 0.4rem 0;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.h1-ja {
+    display: block;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+/* 📥 ドラッグ＆ドロップエリア */
+.drop-zone {
+    border: 2px dashed #444446;
+    border-radius: 12px;
+    padding: 2.5rem 1.5rem;
+    background: #121212;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.drop-zone:hover, .drop-zone.dragover {
+    border-color: var(--accent);
+    background: #152226;
+}
+
+.upload-icon {
+    width: 40px;
+    height: 40px;
+    fill: #636366;
+    margin-bottom: 12px;
+    transition: fill 0.2s ease;
+}
+
+.drop-zone:hover .upload-icon, .drop-zone.dragover .upload-icon {
+    fill: var(--accent);
+}
+
+.drop-text-en {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+}
+
+.drop-text-ja {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* 🛡️ 安全宣言の注記デザイン */
+.security-note {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: #30d158;
+    background: rgba(48, 209, 88, 0.1);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 1rem;
+    margin-bottom: 1rem; /* 下のプレビューエリアとの間隔を確保 */
+    text-align: left;
+    line-height: 1.4;
+    border: 1px solid rgba(48, 209, 88, 0.2);
+}
+
+.shield-icon {
+    width: 16px;
+    height: 16px;
+    fill: #30d158;
+    flex-shrink: 0;
+}
+
+.note-text {
+    display: inline-block;
+}
+
+/* 📊 プレビューエリア ＆ セレクターの入るゾーン */
+.result-zone {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* 要素間の隙間を綺麗に広げてスッキリ化 */
+}
+
+.preview-box {
+    background: #121212;
+    border: 1px solid #2c2c2e;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 0.4rem; /* プレビュー下の追加余白 */
+}
+
+.preview-title {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: left;
+    margin: 0 0 8px 0;
+}
+
+#preview-container img {
+    max-width: 100%;
+    max-height: 180px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 4px;
+}
+
+/* 🎛️ フォーマット選択スイッチ */
+.format-selector {
+    display: flex;
+    background: #121212;
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid #2c2c2e;
+    margin-bottom: 0.4rem; /* 選択スイッチとダウンロードボタンの間の余白 */
+}
+
+.format-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.format-btn.active {
+    background: #2c2c2e;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* 📥 ダウンロードボタン本体 */
+button.dl-main-btn {
+    background: #2c2c2e;
+    color: #fff;
+    border: 1px solid #3a3a3c;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+    width: 100%;
+}
+
+button.dl-main-btn:hover {
+    background: #3a3a3c;
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+button.dl-main-btn:hover .dl-icon {
+    fill: var(--accent);
+}
+
+button.dl-main-btn:hover #dl-file-name {
+    color: #fff;
+}
+
+button.dl-main-btn:active {
+    transform: translateY(1px);
+}
+
+/* ダウンロードボタンのレイアウト（左側・右側） */
+.btn-text-left {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.btn-en {
+    font-weight: 600;
+}
+
+.btn-ja {
+    font-size: 0.8rem;
+    color: #a1a1a6;
+    margin-top: 2px;
+}
+
+.btn-text-right-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 55%;
+}
+
+.btn-text-right-meta {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    overflow: hidden;
+}
+
+#dl-file-name {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#dl-file-size {
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.dl-icon {
+    fill: #8e8e93;
+    width: 20px;
+    height: 20px;
+    transition: fill 0.2s ease;
+    flex-shrink: 0;
+}
+
+/* 🌐 言語切り替えスイッチのデザイン */
+.lang-switcher {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #1a1a1a;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #2c2c2e;
+    font-size: 0.8rem;
+}
+
+.lang-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 2px 4px;
+    transition: color 0.2s ease;
+}
+
+.lang-btn.active {
+    color: var(--accent);
+}
+
+.lang-btn:hover {
+    color: #fff;
+}
+
+.lang-divider {
+    color: #3a3a3c;
+    user-select: none;
+}
+
+/* 🏁 フッター */
+footer {
+    font-size: 0.75rem;
+    color: #8e8e93;
+    letter-spacing: 1px;
+}
+
+footer a {
+    color: #a1a1a6;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+footer a:hover {
+    color: var(--accent);
+}
+
+/* 📱 画面幅が狭いデバイス用のレスポンシブ対応 */
+@media (max-width: 480px) {
+    body {
+        padding-top: 60px;
+    }
+    .lang-switcher {
+        top: 15px;
+        right: 15px;
+    }
+}
